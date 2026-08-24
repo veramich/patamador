@@ -15,13 +15,13 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#123c38", // pine
     icons: [
       {
-        // SVG paw mark (served by app/icon.svg) scales to any size.
-        src: "/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        // PA monogram (served by app/icon.tsx).
+        src: "/icon",
+        sizes: "32x32",
+        type: "image/png",
       },
       {
-        src: "/apple-icon.png",
+        src: "/apple-icon",
         sizes: "180x180",
         type: "image/png",
       },

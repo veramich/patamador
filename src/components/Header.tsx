@@ -95,14 +95,14 @@ function Brand() {
   return (
     <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE_NAME} — home`}>
       <Image
-        src="/icons/Icon.svg"
+        src="/assets/PA-logo.png"
         alt=""
-        width={30}
-        height={26}
-        className="h-7 w-auto"
+        width={900}
+        height={900}
+        className="h-11 w-auto sm:hidden"
         priority
       />
-      <span className="leading-tight">
+      <span className="hidden leading-tight sm:block">
         <span className="block font-serif text-lg text-gold">{SITE_NAME}</span>
         <span className="block text-[0.65rem] uppercase tracking-wide text-cream/70">
           {ROLE}

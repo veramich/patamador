@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 export default function Intro() {
   return (
@@ -26,10 +25,23 @@ export default function Intro() {
             <p className="mt-3">
               <em>(You can call me Pat for short)</em>
             </p>
-            <div className="mt-6">
-              <Link href="/work" className="btn btn-outline">
-                View Work
-              </Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="/patricia_amador_resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                View Resume
+              </a>
+              <a
+                href="https://www.linkedin.com/in/patamador"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                Connect on LinkedIn
+              </a>
             </div>
           </div>
         </div>

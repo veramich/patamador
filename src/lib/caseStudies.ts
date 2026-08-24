@@ -42,19 +42,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     comingSoon: true,
     website: "https://sclaclips.com",
   },
-  {
-    slug: "juan-amador",
-    name: "Juan Amador",
-    blurb:
-      "Juan Amador's website is an informational website where users can learn more about the author, the book, and the book tour. The main goal of this website is to motivate users to purchase his book.",
-    screenshot: "/images/work/JuanAmador.png",
-    swatch: "/images/work/Swatch-Red.png",
-    screenshotAlt:
-      "The Juan Amador author website, featuring his poetry book Pimping My Trauma.",
-    roles: "Product Designer, Full Stack Developer",
-    comingSoon: true,
-    website: "https://juanamadorpoet.com",
-  },
 ];
 
 export function getCaseStudy(slug: string) {

@@ -10,12 +10,12 @@ export const SITE_URL = "https://patamador.com";
 
 export const SITE_NAME = "Patricia Amador";
 
-export const ROLE = "Full-Stack Developer & Product Designer";
+export const ROLE = "Product Designer";
 
 export const SITE_TITLE = `${SITE_NAME} — ${ROLE}`;
 
 export const SITE_DESCRIPTION =
-  "Portfolio of Patricia Amador — full-stack developer and product designer building websites, brand identities, and digital products for small businesses.";
+  "Product designer with four years of freelance experience in research, UX design, and full-stack development. Looking to bring design and development skills to a full-time team.";
 
 /**
  * Split into parts so the address is never a harvestable string in the

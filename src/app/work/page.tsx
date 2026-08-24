@@ -9,7 +9,7 @@ import { OG_IMAGE } from "@/lib/sharedMetadata";
 const INSTAGRAM_URL = "https://www.instagram.com/patitacreative/";
 
 const description =
-  "Case studies from Patita Creative — VendorMaps, South Central Clips, Juan Amador, and Big Decisions. Websites, apps, and brand work built for small businesses and community projects.";
+  "Case studies from Patita Creative — VendorMaps, South Central Clips, and Big Decisions. Websites, apps, and brand work built for small businesses and community projects.";
 
 export const metadata: Metadata = {
   title: "My Work",

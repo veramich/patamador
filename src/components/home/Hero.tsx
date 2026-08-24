@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { SITE_NAME, ROLE } from "@/lib/site";
 
 export default function Hero() {
@@ -31,19 +30,46 @@ export default function Hero() {
       </div>
 
       <div className="container-page relative">
-        <div className="flex min-h-[22rem] flex-col items-center justify-center py-16 text-center sm:min-h-[26rem] sm:py-24">
+        <div className="flex min-h-[22rem] flex-col items-center justify-center gap-8 py-16 text-center sm:min-h-[26rem] sm:py-24 md:flex-row md:gap-12 md:text-left">
+          <Image
+            src="/images/PortraitPhoto.png"
+            alt={`${SITE_NAME}, ${ROLE}`}
+            width={753}
+            height={753}
+            priority
+            className="h-40 w-40 shrink-0 rounded-full object-cover sm:h-52 sm:w-52"
+          />
           <div className="max-w-lg">
             <h1 className="font-serif text-4xl leading-tight text-cream sm:text-5xl md:text-6xl">
-              {SITE_NAME}
+              Meet Patricia,
             </h1>
-            <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-cream/90">
-              {ROLE} building websites, brand identities, and digital products
-              for small businesses
+            <p className="mt-2 text-lg text-cream/90">
+              <em className="font-body italic">
+                (You can call me Pat for short)
+              </em>
             </p>
-            <div className="mt-7">
-              <Link href="/work" className="btn btn-outline-light">
-                View Work
-              </Link>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-cream/90">
+              Product designer with four years of freelance experience in
+              research, UX design, and full-stack development. Looking to bring
+              design and development skills to a full-time team.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href="/patricia_amador_resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-light"
+              >
+                View Resume
+              </a>
+              <a
+                href="https://www.linkedin.com/in/patamador"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-light"
+              >
+                Connect on LinkedIn
+              </a>
             </div>
           </div>
         </div>

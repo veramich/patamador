@@ -13,13 +13,6 @@ export default function Footer() {
 
         {/* Brand — centered */}
         <div className="flex items-center justify-center gap-2.5">
-          <Image
-            src="/icons/Icon.svg"
-            alt=""
-            width={34}
-            height={30}
-            className="h-8 w-auto"
-          />
           <span className="leading-tight">
             <span className="block font-serif text-xl text-gold">
               {SITE_NAME}

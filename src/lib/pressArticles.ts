@@ -17,19 +17,31 @@ export type PressArticle = {
   image: string;
   /** Describes the featured image for screen readers. */
   imageAlt: string;
+  /**
+   * Tailwind `object-position` class for the crop into the card's 4:3 box.
+   * Defaults to centered; set it when centering cuts off the subject.
+   */
+  imagePosition?: string;
+  /**
+   * Text on the card's pill. Defaults to "Read Article"; set it when the piece
+   * isn't something you read, like a video segment.
+   */
+  cta?: string;
   href: string;
 };
 
 export const PRESS_ARTICLES: PressArticle[] = [
   {
-    outlet: "La Opinión",
+    outlet: "ABC7 Eyewitness News",
     headline:
-      "Proyecto promueve la gastronomía que ofrece el South Central de Los Ángeles",
-    date: "August 3, 2026",
-    image: "/images/press/laopinion.jpg",
+      "Meet the creators behind the Locals Only Passport, a discount booklet to help family-owned businesses",
+    date: "June 15, 2026",
+    image: "/assets/abc7.jpg",
     imageAlt:
-      "The Locals Only Passport booklet held up in front of a South Central Los Angeles food business.",
-    href: "https://laopinion.com/2026/08/03/proyecto-promueve-la-gastronomia-que-ofrece-el-south-central-de-los-angeles/",
+      "The Locals Only Passport team holding the booklet during a live ABC7 Eyewitness News interview.",
+    imagePosition: "object-left",
+    cta: "Watch Segment",
+    href: "https://www.instagram.com/p/DZqvA9miNQt/",
   },
   {
     outlet: "LA Local",
