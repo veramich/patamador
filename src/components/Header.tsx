@@ -1,0 +1,139 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+
+const NAV_LINKS = [
+  { href: "/#services", label: "Services" },
+  { href: "/work", label: "My Work" },
+  { href: "/about", label: "About Me" },
+  { href: "/contact", label: "Contact" },
+];
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  // Close the mobile menu on Escape for keyboard users.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-50 bg-pine-700 text-cream">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-pine"
+      >
+        Skip to content
+      </a>
+
+      <nav
+        className="container-page flex items-center justify-between py-3"
+        aria-label="Primary"
+      >
+        <Brand />
+
+        {/* Desktop nav */}
+        <ul className="hidden items-center gap-10 md:flex">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="text-[0.95rem] text-cream/90 transition-colors hover:text-gold"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Mobile toggle */}
+        <button
+          type="button"
+          className="inline-flex items-center justify-center rounded-lg p-1.5 text-cream md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <CloseIcon /> : <MenuIcon />}
+        </button>
+      </nav>
+
+      {/* Mobile menu */}
+      {open && (
+        <div
+          id="mobile-menu"
+          className="border-t border-cream/15 bg-pine-700 md:hidden"
+        >
+          <ul className="container-page flex flex-col gap-1 py-3">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-3 py-3 text-lg text-cream hover:bg-cream/10"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
+  );
+}
+
+function Brand() {
+  return (
+    <Link href="/" className="flex items-center gap-2.5" aria-label="Patita Creative — home">
+      <Image
+        src="/icons/Icon.svg"
+        alt=""
+        width={30}
+        height={26}
+        className="h-7 w-auto"
+        priority
+      />
+      <span className="leading-tight">
+        <span className="block font-serif text-lg text-gold">Patita Creative</span>
+        <span className="block text-[0.65rem] uppercase tracking-wide text-cream/70">
+          Web &amp; Brand Design Services
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 7h16M4 12h16M4 17h16"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M6 6l12 12M18 6L6 18"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
