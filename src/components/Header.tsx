@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { SITE_NAME, ROLE } from "@/lib/site";
 
 const NAV_LINKS = [
-  { href: "/#services", label: "Services" },
   { href: "/work", label: "My Work" },
   { href: "/about", label: "About Me" },
   { href: "/contact", label: "Contact" },
@@ -93,7 +93,7 @@ export default function Header() {
 
 function Brand() {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Patita Creative — home">
+    <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE_NAME} — home`}>
       <Image
         src="/icons/Icon.svg"
         alt=""
@@ -103,9 +103,9 @@ function Brand() {
         priority
       />
       <span className="leading-tight">
-        <span className="block font-serif text-lg text-gold">Patita Creative</span>
+        <span className="block font-serif text-lg text-gold">{SITE_NAME}</span>
         <span className="block text-[0.65rem] uppercase tracking-wide text-cream/70">
-          Web &amp; Brand Design Services
+          {ROLE}
         </span>
       </span>
     </Link>

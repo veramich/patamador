@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 // Required under `output: export` — emits a static robots.txt into `out/`.
 export const dynamic = "force-static";
-
-const SITE_URL = "https://patitacreative.com";
 
 // AI / LLM training + scraping crawlers we don't want harvesting the site.
 // Search-engine indexers (Googlebot, Bingbot, …) are intentionally NOT listed

@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 import { CASE_STUDIES } from "@/lib/caseStudies";
+import { SITE_URL } from "@/lib/site";
 
 // Required under `output: export` — emits a static sitemap.xml into `out/`.
 export const dynamic = "force-static";
-
-const SITE_URL = "https://patitacreative.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { EMAIL_USER as USER, EMAIL_DOMAIN as DOMAIN } from "@/lib/site";
 
-// Email obfuscation: the address is split into parts so it never appears as a
-// harvestable string in the statically-exported HTML. It's reassembled in the
-// browser (after hydration) and only then wired up as a mailto: link, which
-// most scrapers — that read raw HTML and don't run JS — won't see.
-const USER = "hello";
-const DOMAIN = "patitacreative.com";
+// Email obfuscation: the address is split into parts (see lib/site.ts) so it
+// never appears as a harvestable string in the statically-exported HTML. It's
+// reassembled in the browser (after hydration) and only then wired up as a
+// mailto: link, which most scrapers — that read raw HTML and don't run JS —
+// won't see.
 
 type EmailLinkProps = {
   className?: string;

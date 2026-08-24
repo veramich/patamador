@@ -1,12 +1,8 @@
 import Image from "next/image";
 import EmailLink from "./EmailLink";
+import { SITE_NAME, ROLE, EMAIL_ARIA_LABEL } from "@/lib/site";
 
-const SOCIALS = [
-  { href: "https://www.tiktok.com/@patitacreative", label: "TikTok", src: "/icons/icons8-tiktok-240.png" },
-  { href: "https://www.instagram.com/patitacreative/", label: "Instagram", src: "/icons/icons8-instagram-240.png" },
-];
-
-const EMAIL_ICON = { label: "Email", src: "/icons/icons8-email-48.png" };
+const EMAIL_ICON = { src: "/icons/icons8-email-48.png" };
 
 export default function Footer() {
   return (
@@ -26,39 +22,20 @@ export default function Footer() {
           />
           <span className="leading-tight">
             <span className="block font-serif text-xl text-gold">
-              Patita Creative
+              {SITE_NAME}
             </span>
             <span className="block text-[0.65rem] uppercase tracking-wide text-cream/70">
-              Web &amp; Brand Design Services
+              {ROLE}
             </span>
           </span>
         </div>
 
-        {/* Socials — right */}
+        {/* Email — right. The only contact link now that socials are gone;
+            obfuscated so scrapers can't harvest the address from HTML. */}
         <ul className="flex items-center justify-center gap-4 sm:justify-end">
-          {SOCIALS.map((s) => (
-            <li key={s.label}>
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="block transition-transform hover:-translate-y-0.5"
-              >
-                <Image
-                  src={s.src}
-                  alt=""
-                  width={32}
-                  height={32}
-                  className="h-8 w-8"
-                />
-              </a>
-            </li>
-          ))}
-          {/* Email — obfuscated so scrapers can't harvest the address from HTML */}
           <li>
             <EmailLink
-              aria-label={EMAIL_ICON.label}
+              aria-label={EMAIL_ARIA_LABEL}
               className="block transition-transform hover:-translate-y-0.5"
             >
               <Image

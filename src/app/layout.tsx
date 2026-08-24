@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Joan, Inter, Chivo } from "next/font/google";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  ROLE,
+} from "@/lib/site";
 import "./globals.css";
 
 // Tints the mobile browser UI (address bar) to the brand pine.
@@ -33,37 +40,35 @@ const chivo = Chivo({
   display: "swap",
 });
 
-const SITE_URL = "https://patitacreative.com";
-const SITE_NAME = "Patita Creative";
-const DESCRIPTION =
-  "Low-cost websites, brand identity, and product photography for small businesses. Show up online with confidence, clarity, and style — rooted in South Central LA.";
+const DESCRIPTION = SITE_DESCRIPTION;
 
-// Fuller, on-brand blurb used for structured data (no length penalty there).
+
+// Fuller blurb used for structured data (no length penalty there).
 const LONG_DESCRIPTION =
-  "Patita Creative offers low-cost website and branding services for small businesses. We help you show up online with confidence, clarity, and style — whether you need a brand identity, a website, or product photography that does your work justice. Have a creative idea but don't know where to start? We're here to bring your vision to life.";
+  "Patricia Amador is a full-stack developer and product designer in Los Angeles. She builds websites, brand identities, and digital products for small businesses — pairing hands-on engineering with design that makes the work legible to the people it's for.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Patita Creative — Web & Brand Design Services",
-    template: "%s · Patita Creative",
+    default: SITE_TITLE,
+    template: `%s · ${SITE_NAME}`,
   },
   description: DESCRIPTION,
   keywords: [
-    "web design",
-    "branding",
+    "full-stack developer",
+    "product designer",
+    "graphic designer",
+    "web development",
+    "portfolio",
+    "UI design",
     "brand identity",
-    "small business website",
-    "affordable web design",
-    "product photography",
-    "Los Angeles web designer",
-    "South Central LA",
-    "logo design",
-    "Latina designer",
+    "Los Angeles developer",
+    "Latina developer",
+    "Patricia Amador",
   ],
   applicationName: SITE_NAME,
-  authors: [{ name: "Patricia Amador (Patita)" }],
-  creator: "Patricia Amador",
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
   // Home page is the canonical root; per-page canonicals are set in each page.
   alternates: {
     canonical: "/",
@@ -75,12 +80,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Patita Creative — Web & Brand Design Services",
+    title: SITE_TITLE,
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Patita Creative — Web & Brand Design Services",
+    title: SITE_TITLE,
     description: DESCRIPTION,
   },
   // Real search engines stay welcome (good for discoverability); the AI opt-out
@@ -96,21 +101,17 @@ export const metadata: Metadata = {
   },
 };
 
-// Structured data (schema.org) so search engines can surface Patita Creative as
-// a local professional service — good for local/small-business search results.
+// Structured data (schema.org). This is a personal portfolio, so the subject is
+// a Person rather than the business site's ProfessionalService — that's what
+// lets search engines attribute the work to Patricia herself.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Person",
   name: SITE_NAME,
+  jobTitle: ROLE,
   description: LONG_DESCRIPTION,
-  slogan: "Show up online with confidence, clarity, and style.",
   url: SITE_URL,
   image: `${SITE_URL}/opengraph-image`,
-  areaServed: "Los Angeles, CA",
-  founder: {
-    "@type": "Person",
-    name: "Patricia Amador",
-  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Los Angeles",
@@ -118,27 +119,12 @@ const jsonLd = {
     addressCountry: "US",
   },
   knowsAbout: [
-    "Web design",
+    "Full-stack development",
     "Web development",
+    "Product design",
+    "UI/UX design",
     "Brand identity design",
     "Graphic design",
-    "Product photography",
-  ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Services",
-    itemListElement: [
-      "Website design & development",
-      "Brand identity design",
-      "Product photography",
-    ].map((service) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: service },
-    })),
-  },
-  sameAs: [
-    "https://www.instagram.com/patitacreative/",
-    "https://www.tiktok.com/@patitacreative",
   ],
 };
 

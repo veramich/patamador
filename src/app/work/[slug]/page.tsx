@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ReadyToChat from "@/components/ReadyToChat";
+import GetInTouch from "@/components/GetInTouch";
 import SectionBreak from "@/components/SectionBreak";
 import LeaveSiteButton from "@/components/work/LeaveSiteButton";
 import { CASE_STUDIES, getCaseStudy } from "@/lib/caseStudies";
@@ -122,7 +122,7 @@ export default async function CaseStudyPage({
         </section>
 
         <SectionBreak className="py-24" />
-        <ReadyToChat />
+        <GetInTouch />
       </main>
       <Footer />
     </>

@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
+import { SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site";
 
 // Required under `output: export` — emits a static manifest.webmanifest into `out/`.
 export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Patita Creative — Web & Brand Design Services",
-    short_name: "Patita Creative",
-    description:
-      "Low-cost websites, brand identity, and product photography for small businesses.",
+    name: SITE_TITLE,
+    short_name: SITE_NAME,
+    description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
     background_color: "#faf6ee", // cream

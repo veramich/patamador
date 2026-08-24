@@ -1,20 +1,6 @@
 import Image from "next/image";
 import EmailLink from "@/components/EmailLink";
-
-const SOCIALS = [
-  {
-    href: "https://www.instagram.com/patitacreative/",
-    label: "Instagram",
-    handle: "@patitacreative",
-    src: "/icons/icons8-instagram-240.png",
-  },
-  {
-    href: "https://www.tiktok.com/@patitacreative",
-    label: "TikTok",
-    handle: "@patitacreative",
-    src: "/icons/icons8-tiktok-240.png",
-  },
-];
+import { EMAIL_ARIA_LABEL } from "@/lib/site";
 
 export default function ContactMethods() {
   return (
@@ -28,37 +14,21 @@ export default function ContactMethods() {
           </p>
         </div>
 
-        <ul className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
-          {/* Email — obfuscated so scrapers can't harvest the address */}
-          <li>
-            <EmailLink
-              aria-label="Email hello at patitacreative dot com"
-              className="flex h-full flex-col items-center rounded-card border border-pine/25 bg-cream px-6 py-8 text-center transition-transform hover:-translate-y-1"
-            >
-              <ContactIcon src="/icons/icons8-email-48.png" />
-              <span className="mt-4 text-xl">Email</span>
-              <span className="mt-1 text-sm text-pine/70">
-                hello&#8203;@patitacreative&#8203;.com
-              </span>
-            </EmailLink>
-          </li>
-
-          {SOCIALS.map((s) => (
-            <li key={s.label}>
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${s.label} — ${s.handle}`}
-                className="flex h-full flex-col items-center rounded-card border border-pine/25 bg-cream px-6 py-8 text-center transition-transform hover:-translate-y-1"
-              >
-                <ContactIcon src={s.src} />
-                <span className="mt-4 text-xl">{s.label}</span>
-                <span className="mt-1 text-sm text-pine/70">{s.handle}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        {/* Email is the only contact method, so the card is centered and
+            capped rather than sitting in a multi-column grid. */}
+        <div className="mx-auto mt-10 max-w-sm">
+          {/* Obfuscated so scrapers can't harvest the address */}
+          <EmailLink
+            aria-label={EMAIL_ARIA_LABEL}
+            className="flex flex-col items-center rounded-card border border-pine/25 bg-cream px-6 py-8 text-center transition-transform hover:-translate-y-1"
+          >
+            <ContactIcon src="/icons/icons8-email-48.png" />
+            <span className="mt-4 text-xl">Email</span>
+            <span className="mt-1 text-sm text-pine/70">
+              amador.patricia&#8203;@hotmail&#8203;.com
+            </span>
+          </EmailLink>
+        </div>
       </div>
     </section>
   );
