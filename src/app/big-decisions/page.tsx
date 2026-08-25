@@ -30,12 +30,12 @@ const PROTOTYPE_URL =
 export const metadata: Metadata = {
   title: study.name,
   description: study.blurb,
-  alternates: { canonical: "/work/big-decisions" },
+  alternates: { canonical: "/big-decisions" },
   openGraph: {
     ...OG_IMAGE,
     title: `${study.name} — Patita Creative`,
     description: study.blurb,
-    url: "/work/big-decisions",
+    url: "/big-decisions",
   },
 };
 
@@ -345,7 +345,7 @@ export default function BigDecisionsPage() {
                 siteName="the Big Decisions prototype"
                 label="View the Prototype"
               />
-              <Link href="/work" className="btn btn-outline">
+              <Link href="/" className="btn btn-outline">
                 View Other Work
               </Link>
             </div>

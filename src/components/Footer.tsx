@@ -1,46 +1,35 @@
-import Image from "next/image";
-import EmailLink from "./EmailLink";
-import { SITE_NAME, ROLE, EMAIL_ARIA_LABEL } from "@/lib/site";
+"use client";
 
-const EMAIL_ICON = { src: "/icons/icons8-email-48.png" };
+import Link from "next/link";
+import ContactIcons from "./ContactIcons";
+import { SITE_NAME, ROLE } from "@/lib/site";
 
 export default function Footer() {
   return (
     <footer className="bg-pine-700 text-cream">
-      <div className="container-page grid grid-cols-1 items-center gap-6 py-7 sm:grid-cols-3">
+      <div className="container-page grid grid-cols-1 items-center gap-6 py-7 text-center sm:grid-cols-3 sm:text-left">
         {/* Spacer (keeps brand centered on desktop) */}
         <div className="hidden sm:block" />
 
         {/* Brand — centered */}
         <div className="flex items-center justify-center gap-2.5">
-          <span className="leading-tight">
+          <Link
+            href="/"
+            aria-label={`${SITE_NAME} — home`}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="leading-tight"
+          >
             <span className="block font-serif text-xl text-gold">
               {SITE_NAME}
             </span>
             <span className="block text-[0.65rem] uppercase tracking-wide text-cream/70">
               {ROLE}
             </span>
-          </span>
+          </Link>
         </div>
 
-        {/* Email — right. The only contact link now that socials are gone;
-            obfuscated so scrapers can't harvest the address from HTML. */}
-        <ul className="flex items-center justify-center gap-4 sm:justify-end">
-          <li>
-            <EmailLink
-              aria-label={EMAIL_ARIA_LABEL}
-              className="block transition-transform hover:-translate-y-0.5"
-            >
-              <Image
-                src={EMAIL_ICON.src}
-                alt=""
-                width={32}
-                height={32}
-                className="h-8 w-8"
-              />
-            </EmailLink>
-          </li>
-        </ul>
+        {/* Contact — right */}
+        <ContactIcons className="justify-center sm:justify-end" />
       </div>
     </footer>
   );

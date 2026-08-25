@@ -23,12 +23,12 @@ const INSTAGRAM_URL = "https://www.instagram.com/patitacreative/";
 export const metadata: Metadata = {
   title: study.name,
   description: study.blurb,
-  alternates: { canonical: "/work/vendormaps" },
+  alternates: { canonical: "/vendormaps" },
   openGraph: {
     ...OG_IMAGE,
     title: `${study.name} — Patita Creative`,
     description: study.blurb,
-    url: "/work/vendormaps",
+    url: "/vendormaps",
   },
 };
 
@@ -406,7 +406,7 @@ export default function VendorMapsPage() {
               {study.website ? (
                 <LeaveSiteButton href={study.website} siteName={study.name} />
               ) : null}
-              <Link href="/work" className="btn btn-outline">
+              <Link href="/" className="btn btn-outline">
                 View Other Work
               </Link>
             </div>

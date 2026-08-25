@@ -28,3 +28,5 @@ export const EMAIL_DOMAIN = "hotmail.com";
 
 /** Spoken form for aria-label, so screen readers don't read punctuation. */
 export const EMAIL_ARIA_LABEL = "Email amador dot patricia at hotmail dot com";
+
+export const LINKEDIN_URL = "https://www.linkedin.com/in/patamador";

@@ -22,13 +22,29 @@ export default function EmailLink({ children, ...rest }: EmailLinkProps) {
     setHref(`mailto:${USER}@${DOMAIN}`);
   }, []);
 
+  // Before hydration there's no href, so the anchor isn't focusable or
+  // keyboard-activatable on its own — role/tabIndex restore both, and the
+  // handlers navigate directly rather than relying on default anchor behavior.
+  const open = () => {
+    window.location.href = `mailto:${USER}@${DOMAIN}`;
+  };
+
   return (
     <a
       href={href}
+      role={href ? undefined : "link"}
+      tabIndex={href ? undefined : 0}
       onClick={(e) => {
         // Fallback in case the effect hasn't run yet (e.g. very fast click).
         if (!href) {
-          e.currentTarget.setAttribute("href", `mailto:${USER}@${DOMAIN}`);
+          e.preventDefault();
+          open();
+        }
+      }}
+      onKeyDown={(e) => {
+        if (!href && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          open();
         }
       }}
       {...rest}

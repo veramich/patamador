@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import ContactIcons from "./ContactIcons";
 import { SITE_NAME, ROLE } from "@/lib/site";
 
 const NAV_LINKS = [
-  { href: "/work", label: "My Work" },
-  { href: "/about", label: "About Me" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/patricia_amador_resume.pdf", label: "Resume", external: true },
 ];
 
 export default function Header() {
@@ -41,16 +41,31 @@ export default function Header() {
 
         {/* Desktop nav */}
         <ul className="hidden items-center gap-10 md:flex">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className="text-[0.95rem] text-cream/90 transition-colors hover:text-gold"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const className =
+              "text-[0.95rem] text-cream/90 transition-colors hover:text-gold";
+            return (
+              <li key={link.href}>
+                {link.external ? (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={className}
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link href={link.href} className={className}>
+                    {link.label}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+          <li>
+            <ContactIcons className="gap-3" />
+          </li>
         </ul>
 
         {/* Mobile toggle */}
@@ -73,17 +88,36 @@ export default function Header() {
           className="border-t border-cream/15 bg-pine-700 md:hidden"
         >
           <ul className="container-page flex flex-col gap-1 py-3">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3 py-3 text-lg text-cream hover:bg-cream/10"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const className =
+                "block rounded-xl px-3 py-3 text-lg text-cream hover:bg-cream/10";
+              return (
+                <li key={link.href}>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpen(false)}
+                      className={className}
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className={className}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+            <li className="px-3 py-3">
+              <ContactIcons />
+            </li>
           </ul>
         </div>
       )}
@@ -93,7 +127,12 @@ export default function Header() {
 
 function Brand() {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE_NAME} — home`}>
+    <Link
+      href="/"
+      className="flex items-center gap-2.5"
+      aria-label={`${SITE_NAME} — home`}
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    >
       <Image
         src="/assets/PA-logo.png"
         alt=""

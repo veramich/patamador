@@ -50,7 +50,7 @@ export default function ScrollToTopButton() {
       // off-screen — there's already a "Skip to content" link for keyboards.
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      className={`fixed bottom-6 right-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-pill bg-pine text-cream shadow-[0_8px_20px_-8px_rgba(13,44,41,0.8)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-pine-700 md:bottom-8 md:right-8 ${
+      className={`fixed bottom-6 right-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-pill bg-gold text-pine shadow-[0_8px_20px_-8px_rgba(13,44,41,0.8)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-600 md:bottom-8 md:right-8 ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"

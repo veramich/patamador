@@ -12,14 +12,14 @@ export type Skill = {
 export default function SkillBlock({ title, image, alt, points, priority }: Skill) {
   return (
     // A vertical card: image on top, then centered title and skill list.
-    <div className="flex flex-col items-center text-center">
+    <div className="flex flex-col items-center rounded-2xl border-4 border-pine p-6 text-center">
       <Image
         src={image}
         alt={alt}
-        width={708}
+        width={510}
         height={510}
         priority={priority}
-        className="aspect-[708/510] w-full rounded-2xl object-cover"
+        className="aspect-square w-full max-w-[16rem] rounded-2xl object-cover"
       />
       <h3 className="mt-6 text-xl">{title}</h3>
       <ul className="mt-3 space-y-1 text-[0.95rem]">

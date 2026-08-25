@@ -44,14 +44,14 @@ export const PRESS_ARTICLES: PressArticle[] = [
     href: "https://www.instagram.com/p/DZqvA9miNQt/",
   },
   {
-    outlet: "LA Local",
+    outlet: "L.A. TACO",
     headline:
-      "The Locals Only Passport will take you on a deal-driven tour of small businesses in South Central",
-    date: "June 8, 2026",
-    image: "/images/press/thelalocal.jpg",
+      "South Central Is Going Old School to Revive Its Economy: Coupons",
+    date: "August 6, 2026",
+    image: "/images/press/lataco.jpg",
     imageAlt:
-      "The little blue Locals Only Passport coupon booklet featuring 16 South Central small businesses.",
-    href: "https://thelalocal.org/resources/south-central-la-locals-only-passport-small-businesses/",
+      "Patricia Amador and Marvin Valencia holding the Locals Only Passport outside Barbacoa Estilo Toluca in South Central.",
+    href: "https://lataco.com/south-central-coupon-passport",
   },
   {
     outlet: "CALÓ NEWS",

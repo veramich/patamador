@@ -53,7 +53,7 @@ export default function Hero() {
               research, UX design, and full-stack development. Looking to bring
               design and development skills to a full-time team.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
               <a
                 href="/patricia_amador_resume.pdf"
                 target="_blank"
