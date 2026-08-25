@@ -37,7 +37,7 @@ export default function Hero() {
             width={753}
             height={753}
             priority
-            className="h-40 w-40 shrink-0 rounded-full object-cover sm:h-52 sm:w-52"
+            className="h-56 w-56 shrink-0 rounded-full object-cover sm:h-64 sm:w-64 md:h-72 md:w-72"
           />
           <div className="max-w-lg">
             <h1 className="font-serif text-4xl leading-tight text-cream sm:text-5xl md:text-6xl">
