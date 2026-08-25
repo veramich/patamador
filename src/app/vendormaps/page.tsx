@@ -14,11 +14,12 @@ import {
 } from "@/components/work/CaseStudySection";
 import { getCaseStudy } from "@/lib/caseStudies";
 import { OG_IMAGE } from "@/lib/sharedMetadata";
+import { SITE_NAME } from "@/lib/site";
 
 const study = getCaseStudy("vendormaps")!;
 
 const IMG = "/images/work/vendormaps";
-const INSTAGRAM_URL = "https://www.instagram.com/patitacreative/";
+const INSTAGRAM_URL = "https://www.instagram.com/vendormaps/";
 
 export const metadata: Metadata = {
   title: study.name,
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/vendormaps" },
   openGraph: {
     ...OG_IMAGE,
-    title: `${study.name} — Patita Creative`,
+    title: `${study.name} — ${SITE_NAME}`,
     description: study.blurb,
     url: "/vendormaps",
   },

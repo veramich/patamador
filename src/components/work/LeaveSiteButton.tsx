@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SITE_NAME } from "@/lib/site";
 
 /**
  * "View the Website" button for a case study. External sites open in a new tab,
- * but first we warn the visitor that they're about to leave Patita Creative and
+ * but first we warn the visitor that they're about to leave this site and
  * let them confirm. The modal matches the confirmation dialog used by
  * GetStartedButton.
  */
@@ -55,7 +56,7 @@ export default function LeaveSiteButton({
           className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-pine/50 p-4 py-10 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          aria-label={`Leaving Patita Creative for ${siteName}`}
+          aria-label={`Leaving ${SITE_NAME} for ${siteName}`}
           onClick={() => setOpen(false)}
         >
           <div
@@ -74,7 +75,7 @@ export default function LeaveSiteButton({
             <h3 className="text-2xl">You&rsquo;re about to leave</h3>
             <p className="mx-auto mt-4 max-w-sm leading-relaxed">
               This link opens <strong>{host}</strong> in a new tab, taking you
-              off of Patita Creative.
+              off of this site.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

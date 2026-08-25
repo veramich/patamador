@@ -13,6 +13,7 @@ import {
 } from "@/components/work/CaseStudySection";
 import { getCaseStudy } from "@/lib/caseStudies";
 import { OG_IMAGE } from "@/lib/sharedMetadata";
+import { SITE_NAME } from "@/lib/site";
 
 const study = getCaseStudy("big-decisions")!;
 
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/big-decisions" },
   openGraph: {
     ...OG_IMAGE,
-    title: `${study.name} — Patita Creative`,
+    title: `${study.name} — ${SITE_NAME}`,
     description: study.blurb,
     url: "/big-decisions",
   },

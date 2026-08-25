@@ -40,7 +40,7 @@ const PERSONAL: Skill[] = [
   {
     title: "Single Mom of a Toddler",
     image: "/images/SingleMom.jpg",
-    alt: "Patita and her toddler at a playground",
+    alt: "Patricia and her toddler at a playground",
     points: [
       "Multi-Tasking",
       "Time Management",
@@ -66,7 +66,7 @@ const PERSONAL: Skill[] = [
   {
     title: "1st Generation Chicana",
     image: "/images/1stGenChicana.jpg",
-    alt: "Patita at the Welcome to South Central mural",
+    alt: "Patricia at the Welcome to South Central mural",
     points: [
       "Spanish Speaking",
       "Cultural Advocacy",

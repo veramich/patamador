@@ -9,6 +9,7 @@ import SectionBreak from "@/components/SectionBreak";
 import LeaveSiteButton from "@/components/work/LeaveSiteButton";
 import { CASE_STUDIES, getCaseStudy } from "@/lib/caseStudies";
 import { OG_IMAGE } from "@/lib/sharedMetadata";
+import { SITE_NAME } from "@/lib/site";
 
 // `output: export` needs every dynamic route enumerated at build time.
 //
@@ -39,7 +40,7 @@ export async function generateMetadata({
     alternates: { canonical: `/${study.slug}` },
     openGraph: {
       ...OG_IMAGE,
-      title: `${study.name} — Patita Creative`,
+      title: `${study.name} — ${SITE_NAME}`,
       description: study.blurb,
       url: `/${study.slug}`,
     },

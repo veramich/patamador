@@ -33,12 +33,15 @@ const AI_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      // Everyone else (real search engines, humans' tools): allowed, but asked
-      // to slow down a little as a politeness signal to noisy crawlers.
+      // Everyone else (real search engines, humans' tools): allowed.
+      //
+      // Deliberately no `crawlDelay` here. Google ignores it outright, but Bing
+      // honors it — on a handful of pages that buys no protection and only
+      // slows down how fast changes get re-indexed. The AI crawlers below are
+      // blocked by name, which is what actually keeps the noisy traffic out.
       {
         userAgent: "*",
         allow: "/",
-        crawlDelay: 10,
       },
       // Known AI training / scraping bots: keep out entirely.
       {

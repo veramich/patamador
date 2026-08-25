@@ -60,11 +60,15 @@ export const metadata: Metadata = {
     "graphic designer",
     "web development",
     "portfolio",
+    "UX desingn",
+    "UX designer",
     "UI design",
+    "UI designer",
     "brand identity",
     "Los Angeles developer",
     "Latina developer",
     "Patricia Amador",
+    "Los Angeles designer"
   ],
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME }],
@@ -88,22 +92,12 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: DESCRIPTION,
   },
-  // Real search engines stay welcome (good for discoverability); the AI opt-out
-  // signals below ask model trainers / image scrapers not to reuse our content.
-  // This complements the hard blocks in app/robots.ts.
-  robots: {
-    index: true,
-    follow: true,
-    "max-image-preview": "large",
-  },
+
   other: {
-    robots: "noai, noimageai",
+    robots: "index, follow, max-image-preview:large, noai, noimageai",
   },
 };
 
-// Structured data (schema.org). This is a personal portfolio, so the subject is
-// a Person rather than the business site's ProfessionalService — that's what
-// lets search engines attribute the work to Patricia herself.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
