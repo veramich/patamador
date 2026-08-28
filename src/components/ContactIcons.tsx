@@ -24,7 +24,7 @@ export default function ContactIcons({ className = "" }: { className?: string })
             alt=""
             width={32}
             height={32}
-            className="h-[1.8rem] w-[1.8rem]"
+            className="h-[1.35rem] w-[1.35rem]"
           />
         </EmailLink>
       </li>
@@ -37,11 +37,11 @@ export default function ContactIcons({ className = "" }: { className?: string })
           className="block transition-transform hover:-translate-y-0.5"
         >
           <Image
-            src="/icons/icons8-linkedin-48.png"
+            src="/icons/icons8-linkedin-50.png"
             alt=""
             width={32}
             height={32}
-            className="h-8 w-8"
+            className="h-6 w-6"
           />
         </a>
       </li>
