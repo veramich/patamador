@@ -35,14 +35,13 @@ export default function CaseStudyCard({
   study: CaseStudy;
   flipped?: boolean;
 }) {
-  // The ENTIRE card is the link. There are no other interactive elements inside
-  // (the image is decorative, "Learn More" is plain text styled as a pill),
+  // The ENTIRE card is the link. There are no other interactive elements inside,
   // so a single wrapping <Link> is valid and makes the whole surface clickable
-  // with no overlay tricks. `group` lets the card's own hover drive the lift.
+  // with no overlay tricks. The card's shadow is the only hover response.
   return (
     <Link
       href={`/${study.slug}`}
-      className="group block rounded-[1.5rem] bg-cream-200/60 px-6 py-10 transition-shadow duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 md:px-10"
+      className="block rounded-[1.5rem] bg-cream-200/60 px-6 py-10 transition-shadow duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 md:px-10"
     >
       <div className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
         <div
@@ -56,7 +55,7 @@ export default function CaseStudyCard({
             width={study.screenshotWidth}
             height={study.screenshotHeight}
             sizes="(max-width: 768px) 12rem, 16rem"
-            className="h-auto w-full transition-transform duration-300 ease-out motion-safe:[@media(hover:hover)]:group-hover:-translate-y-2"
+            className="h-auto w-full"
           />
         </div>
 
@@ -75,12 +74,13 @@ export default function CaseStudyCard({
 
           <p className="mt-3 text-[0.95rem] leading-relaxed">{study.blurb}</p>
 
-          {/* Visual affordance only — the whole card is already the link, so
-              this is a styled span, not a nested anchor. It shares the card's
-              hover via `group-hover`. */}
-          <span className="btn btn-primary mt-7 flex w-full max-w-[18rem] group-hover:bg-pine-700 mx-auto md:mx-0">
-            {study.comingSoon ? "Coming Soon" : "Learn More"}
-          </span>
+          {/* No CTA button — the whole card is the link, so a pill would read as
+              a second target. "Coming soon" stays as a plain status label. */}
+          {study.comingSoon && (
+            <p className="mt-4 text-[0.85rem] uppercase tracking-wide opacity-75">
+              Coming Soon
+            </p>
+          )}
         </div>
       </div>
     </Link>

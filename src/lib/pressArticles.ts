@@ -34,7 +34,7 @@ export const PRESS_ARTICLES: PressArticle[] = [
   {
     outlet: "ABC7 Eyewitness News",
     headline:
-      "Meet the creators behind the Locals Only Passport, a discount booklet to help family-owned businesses",
+      "Meet the creators behind the Locals Only Passport",
     date: "June 15, 2026",
     image: "/assets/abc7.jpg",
     imageAlt:

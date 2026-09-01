@@ -9,8 +9,7 @@ export default function LatestProject() {
           Look at How Famous I am
         </h2>
         <p className="mx-auto mt-3 max-w-prose text-center text-[0.95rem] leading-relaxed">
-          View press articles about my latest project, the Locals Only Passport, a coupon booklet for 16 small
-          businesses in South Central LA.
+          My current project. I co-created and designed the Locals Only Passport, a coupon booklet for 16 family-owned businesses to bring foot traffic to South Central. 
         </p>
 
         <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-8">
@@ -38,17 +37,9 @@ export default function LatestProject() {
                 {article.outlet} &middot; {article.date}
               </p>
 
-              {/* `mb-8` guarantees a gap under the longest headline in the row,
-                  which the pill's `mt-auto` alone would collapse to nothing. */}
-              <h3 className="mt-2 mb-8 text-xl leading-snug">
+              <h3 className="mt-2 text-xl leading-snug">
                 {article.headline}
               </h3>
-
-              {/* `mt-auto` keeps the pills aligned across the row even though
-                  the headlines run to different lengths. */}
-              <span className="btn btn-primary mx-auto flex w-full max-w-[18rem] group-hover:bg-pine-700 md:mt-auto">
-                {article.cta ?? "Read Article"}
-              </span>
             </a>
           ))}
         </div>

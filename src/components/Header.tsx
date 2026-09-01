@@ -64,14 +64,14 @@ export default function Header() {
             );
           })}
           <li>
-            <ContactIcons className="gap-3" />
+            <ContactIcons className="gap-6" />
           </li>
         </ul>
 
         {/* Mobile toggle */}
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-lg p-1.5 text-cream md:hidden"
+          className="-mr-1.5 inline-flex h-11 w-11 items-center justify-center rounded-lg text-cream md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}

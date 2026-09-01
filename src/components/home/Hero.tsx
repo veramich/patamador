@@ -24,9 +24,8 @@ export default function Hero() {
           sizes="100vw"
           className="block object-cover object-center sm:hidden"
         />
-        {/* Green tint for legibility — lighter over the artwork, darker under the copy */}
-        <div className="absolute inset-0 bg-pine-700/75" />
-        <div className="absolute inset-0 bg-gradient-to-l from-pine-700/40 via-pine-700/85 to-pine-700/55" />
+        {/* Tint the collage with the nav's pine so the two read as one band */}
+        <div className="absolute inset-0 bg-pine-700/20" />
       </div>
 
       <div className="container-page relative">
@@ -43,16 +42,8 @@ export default function Hero() {
             <h1 className="font-serif text-4xl leading-tight text-cream sm:text-5xl md:text-6xl">
               Meet Patricia,
             </h1>
-            <p className="mt-2 text-lg text-cream/90">
-              <em className="font-body italic">
-                (You can call me Pat for short)
-              </em>
-            </p>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-cream/90">
-              Product designer with four years of freelance experience in
-              research, UX design, and full-stack development. Looking to bring
-              design and development skills to a full-time team.
-            </p>
+                Product designer who codes. Four years of freelance work across research, UX, and full-stack development, ready for a full-time team.            </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
               <a
                 href="/patricia_amador_resume.pdf"

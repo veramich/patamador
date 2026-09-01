@@ -7,8 +7,13 @@ import { useEffect, useState } from "react";
  * roughly one viewport. Rendered once in the root layout, so it covers every
  * page — short pages simply never scroll far enough to reveal it.
  */
+// How far above its resting spot the button may be pushed, in pixels. Matches
+// the gap between `bottom-8` (2rem) and `bottom-24` (6rem).
+const MAX_LIFT = 64;
+
 export default function ScrollToTopButton() {
   const [visible, setVisible] = useState(false);
+  const [lift, setLift] = useState(0);
 
   useEffect(() => {
     // Show the button after ~one screen of scrolling, but only on pages with
@@ -18,6 +23,14 @@ export default function ScrollToTopButton() {
       const scrollable =
         document.documentElement.scrollHeight - window.innerHeight;
       setVisible(scrolled > window.innerHeight * 0.75 && scrollable > 240);
+
+      // Ride up ahead of the footer so the contact icons stay clear, but stop
+      // once we've risen MAX_LIFT — beyond that the footer simply passes under.
+      const footer = document.getElementById("site-footer");
+      const overlap = footer
+        ? window.innerHeight - footer.getBoundingClientRect().top
+        : 0;
+      setLift(Math.min(Math.max(overlap, 0), MAX_LIFT));
     };
 
     // Catch the case where the page loads already scrolled (a refresh partway
@@ -50,10 +63,11 @@ export default function ScrollToTopButton() {
       // off-screen — there's already a "Skip to content" link for keyboards.
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      className={`fixed bottom-6 right-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-pill bg-gold text-pine shadow-[0_8px_20px_-8px_rgba(13,44,41,0.8)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-600 md:bottom-8 md:right-8 ${
+      style={{ transform: `translateY(${visible ? -lift : -lift + 12}px)` }}
+      className={`fixed bottom-8 right-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-pill bg-gold text-pine shadow-[0_8px_20px_-8px_rgba(13,44,41,0.8)] transition-all duration-200 hover:bg-gold-600 md:right-8 ${
         visible
-          ? "pointer-events-auto translate-y-0 opacity-100"
-          : "pointer-events-none translate-y-3 opacity-0"
+          ? "pointer-events-auto opacity-100"
+          : "pointer-events-none opacity-0"
       }`}
     >
       <ArrowUpIcon />

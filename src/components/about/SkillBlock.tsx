@@ -7,26 +7,41 @@ export type Skill = {
   points: string[];
   /** Set on the first block so the LCP image loads eagerly. */
   priority?: boolean;
+  /** Puts the image on the right, so alternating blocks read in a Z-pattern. */
+  flipped?: boolean;
 };
 
-export default function SkillBlock({ title, image, alt, points, priority }: Skill) {
+export default function SkillBlock({
+  title,
+  image,
+  alt,
+  points,
+  priority,
+  flipped,
+}: Skill) {
   return (
-    // A vertical card: image on top, then centered title and skill list.
-    <div className="flex flex-col items-center rounded-2xl border-4 border-pine p-6 text-center">
+    // A horizontal card: image on one side, title and skill list on the other.
+    <div
+      className={`flex flex-col items-center gap-8 rounded-2xl p-6 text-center md:gap-12 md:text-left ${
+        flipped ? "md:flex-row-reverse" : "md:flex-row"
+      }`}
+    >
       <Image
         src={image}
         alt={alt}
-        width={510}
+        width={680}
         height={510}
         priority={priority}
-        className="aspect-square w-full max-w-[16rem] rounded-2xl object-cover"
+        className="aspect-[4/3] w-full max-w-[16rem] shrink-0 rounded-2xl object-cover md:max-w-[20rem]"
       />
-      <h3 className="mt-6 text-xl">{title}</h3>
-      <ul className="mt-3 space-y-1 text-[0.95rem]">
-        {points.map((p) => (
-          <li key={p}>{p}</li>
-        ))}
-      </ul>
+      <div>
+        <h3 className="text-xl md:text-2xl">{title}</h3>
+        <ul className="mt-3 space-y-1 text-[0.95rem]">
+          {points.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

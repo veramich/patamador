@@ -6,7 +6,7 @@ import { SITE_NAME, ROLE } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-pine-700 text-cream">
+    <footer id="site-footer" className="bg-pine-700 text-cream">
       <div className="container-page grid grid-cols-1 items-center gap-6 py-7 text-center sm:grid-cols-3 sm:text-left">
         {/* Spacer (keeps brand centered on desktop) */}
         <div className="hidden sm:block" />

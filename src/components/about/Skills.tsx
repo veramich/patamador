@@ -2,13 +2,6 @@ import SkillBlock, { type Skill } from "./SkillBlock";
 
 const TECHNICAL: Skill[] = [
   {
-    title: "Full Stack Developer",
-    image: "/images/FullStackDeveloper.jpg",
-    alt: "A laptop showing code in a café",
-    points: ["TypeScript", "JavaScript", "Python", "SQL", "HTML", "CSS"],
-    priority: true,
-  },
-  {
     title: "Product Designer",
     image: "/images/ProductDesigner.jpg",
     alt: "The VendorMaps app on a phone",
@@ -20,6 +13,13 @@ const TECHNICAL: Skill[] = [
       "Marketing Strategy",
       "Problem Solver",
     ],
+    priority: true,
+  },
+  {
+    title: "Full Stack Developer",
+    image: "/images/FullStackDeveloper.jpg",
+    alt: "A laptop showing code in a café",
+    points: ["Frontend", "Backend", "Mapping", "Integrations", "Deployment", "CMS"],
   },
   {
     title: "Graphic Designer",
@@ -91,9 +91,9 @@ function SkillGroup({ heading, skills }: { heading: string; skills: Skill[] }) {
     <section className="py-12 md:py-16">
       <div className="container-page">
         <h2 className="text-center text-3xl md:text-4xl">{heading}</h2>
-        <div className="mt-10 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
-          {skills.map((s) => (
-            <SkillBlock key={s.title} {...s} />
+        <div className="mt-10 flex flex-col gap-12 md:gap-16">
+          {skills.map((s, i) => (
+            <SkillBlock key={s.title} {...s} flipped={i % 2 === 1} />
           ))}
         </div>
       </div>
